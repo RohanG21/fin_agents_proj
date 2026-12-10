@@ -1,0 +1,12 @@
+services:
+  claude:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./local_copy_container:/work
+      - claude-home:/root/.claude
+    command: sleep infinity
+
+volumes: 
+  claude-home:

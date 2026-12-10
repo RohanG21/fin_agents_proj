@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Euro Four</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><h1>Euro Four</h1><p id="status" role="status">Connecting…</p><button id="theme" type="button">Switch theme</button></header>
+<main>
+<form id="filters" aria-label="Time frame">
+  <div class="seg" id="presets" role="group" aria-label="Preset time frame">
+    <button type="button" data-range="1d">1 day</button><button type="button" data-range="1w">1 week</button>
+    <button type="button" data-range="1m">1 month</button><button type="button" data-range="3m">3 months</button>
+  </div>
+  <div class="custom">
+    <label>From <input type="date" id="from" required></label>
+    <label>To <input type="date" id="to" required></label>
+    <button type="submit" id="apply">Apply dates</button>
+  </div>
+</form>
+<p id="error" role="alert" hidden></p>
+<section id="tiles" aria-label="Stocks"></section>
+<section class="card">
+  <div class="cardhead"><div><h2 id="title">Loading…</h2><p id="subtitle"></p></div>
+    <div class="seg" id="views" role="group" aria-label="Chart view"></div></div>
+  <div id="legend"></div>
+  <div id="chart" tabindex="0" role="group" aria-label="Price chart. Use left and right arrow keys to read values."></div>
+</section>
+<section class="card"><h2>Period summary</h2><div class="scroll"><table id="summary"></table></div></section>
+<details class="card"><summary>Chart data as a table</summary><div class="scroll tall"><table id="data"></table></div></details>
+<p class="note">Prices are in each stock's trading currency. Dates and times are in Central European time. Data: Yahoo Finance, delayed about 15 minutes by the exchanges. Not for trading decisions.</p>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
