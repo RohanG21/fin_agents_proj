@@ -4,7 +4,7 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./local_copy_container:/work
+      - .:/work
       - claude-home:/root/.claude
     command: sleep infinity
 
