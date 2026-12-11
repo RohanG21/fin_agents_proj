@@ -4,4 +4,6 @@ WORKDIR /work
 COPY package*.json ./
 RUN ls -la
 RUN npm install
-CMD ["npm", "start"]
+COPY . . 
+RUN ls -la /work
+CMD ["sh", "-c", "echo STARTUP; pwd ls -la /work; npm start"]
