@@ -4,5 +4,4 @@ WORKDIR /work
 COPY package*.json ./
 RUN ls -la
 RUN npm install
-COPY fin_agents_proj/ ./
 CMD ["npm", "start"]
